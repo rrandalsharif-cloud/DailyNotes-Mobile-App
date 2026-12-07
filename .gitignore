@@ -73,3 +73,21 @@ yarn-error.log
 !.yarn/releases
 !.yarn/sdks
 !.yarn/versions
+
+# Local backup files
+App.backup.tsx
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Local development tools
+AndroidSdk/
+GradleCache/
+npm-cache/
+Temp/
+
+# Android generated packages
+*.apk
+*.aab
