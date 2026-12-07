@@ -1,97 +1,132 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Daily Notes Management System
 
-# Getting Started
+## Project Overview
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+A mobile application for creating, viewing, updating, and deleting daily notes, developed as part of the Galzey Training Group 02 project.
 
-## Step 1: Start Metro
+## Technologies
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+- React Native CLI
+- React Navigation
+- Axios
+- ASP.NET Core Web API
+- Oracle Database
+- PL/SQL
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+## Team Responsibilities
 
-```sh
-# Using npm
-npm start
+| Member | Responsibility | Branch |
+|---|---|---|
+| Rand | Add Note, Edit Note, Validation and Error Handling | rand-screens |
+| Shahd | Notes List and Note Details | shahd-screens |
+| Aya | React Navigation and API Integration | aya-integration |
+| Reem | ASP.NET Core Web API | reem-api |
+| Alaa | Oracle Database and PL/SQL Package | alaa-database |
 
-# OR using Yarn
-yarn start
+## Current Implementation
+
+- Add Note Screen
+- Edit Note Screen
+- Required field validation
+- Input length validation
+- Active and Completed status selection
+- Success and error messages
+- Loading indicators
+- Local testing on a physical Android device
+
+## Getting Started
+
+Prerequisites:
+
+- Node.js
+- Git
+- JDK
+- Android SDK
+- Android device or emulator
+
+Clone the repository:
+
+```bash
+git clone https://github.com/rrandalsharif-cloud/DailyNotes-Mobile-App.git
+cd DailyNotes-Mobile-App
+npm ci
 ```
 
-## Step 2: Build and run your app
+Run the Android application:
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
+```bash
 npm run android
-
-# OR using Yarn
-yarn android
 ```
 
-### iOS
+## Screen Integration
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+Screen files:
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+- `src/screens/AddNoteScreen.js`
+- `src/screens/EditNoteScreen.js`
 
-```sh
-bundle install
+### Add Note Screen
+
+Accepts the following props:
+
+- `navigation`
+- `onSave`
+
+The `onSave` callback receives:
+
+```javascript
+{
+  title,
+  content,
+  category,
+  status
+}
 ```
 
-Then, and every time you update your native dependencies, run:
+### Edit Note Screen
 
-```sh
-bundle exec pod install
+Accepts the following props:
+
+- `navigation`
+- `route`
+- `note`
+- `onUpdate`
+
+The `onUpdate` callback receives the note ID and updated data:
+
+```javascript
+onUpdate(noteId, {
+  title,
+  content,
+  category,
+  status
+});
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+Both callbacks should return promises and reject when an API operation fails.
 
-```sh
-# Using npm
-npm run ios
+## Validation Rules
 
-# OR using Yarn
-yarn ios
-```
+| Field | Required | Maximum Length |
+|---|---|---|
+| Title | Yes | 150 |
+| Content | Yes | 1000 |
+| Category | No | 50 |
+| Status | Yes | 20 |
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+Supported statuses: Active and Completed.
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+## Collaboration Rules
 
-## Step 3: Modify your app
+- Work on your assigned branch.
+- Use pull requests to merge completed work.
+- Do not commit passwords, database credentials, or local environment files.
+- Do not upload node_modules or generated build files.
 
-Now that you have successfully run the app, let's make changes!
+## Development Status
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+The Add Note and Edit Note screens have been implemented and tested locally.
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+The current App.tsx contains temporary navigation and in-memory test data. It must be replaced with the final React Navigation and API integration.
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+Full backend integration and end-to-end CRUD testing are pending.
